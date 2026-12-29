@@ -42,7 +42,64 @@ const POSES = {
   anklecircles: circle(8, (x, y) => mix(SIDE, { eL: [158, 160], wL: [140, 186], kR: [234, 222], fR: [250 + x * 3, 270 + y * 3], aR: y * 32, eR: [190, 160], wR: [222, 190] })),
   rockbacks: [QUAD, mix(QUAD, { h: [254, 250], sL: [204, 250], sR: [204, 250], hL: [118, 250], hR: [118, 250], eL: [234, 280], wL: [256, 297], eR: [240, 282], wR: [264, 299] })],
 };
-const MATS = ['breathe', 'openers', 'pushups', 'anklerocks', 'hipopeners', 'bridges', 'rockbacks'];
+// Lifts. PROPS says what is in the lifter's hands, SCENE what is standing in the gym.
+const HOLD = mix(SIDE, { eL: [198, 160], wL: [204, 200], eR: [200, 160], wR: [207, 201] });
+const RACKED = mix(SIDE, { eL: [168, 160], wL: [178, 122], eR: [170, 162], wR: [178, 122] });
+const SAT = mix(SIDE, { h: [226, 118], sL: [200, 174], sR: [200, 174], hL: [148, 236], hR: [148, 236], kL: [222, 240], kR: [228, 240] });
+const HINGE = mix(SIDE, { h: [270, 136], sL: [217, 162], sR: [217, 162], hL: [150, 194], hR: [150, 194], kL: [192, 246], kR: [196, 247], eL: [217, 204], wL: [216, 244], eR: [219, 204], wR: [219, 244] });
+const BENCH = mix(SIDE, { h: [70, 216], sL: [128, 224], sR: [128, 224], hL: [212, 230], hR: [212, 230], kL: [262, 242], fL: [256, 300], kR: [268, 242], fR: [264, 300], eL: [130, 184], wL: [131, 142], eR: [132, 184], wR: [133, 142] });
+const FLOOR = mix(LIE, { eL: [122, 246], wL: [122, 206], eR: [124, 246], wR: [125, 206] });
+const ROWER = mix(SIDE, { h: [150, 104], sL: [142, 166], sR: [142, 166], hL: [134, 238], hR: [134, 238], kL: [190, 222], fL: [244, 246], kR: [194, 224], fR: [248, 248], aL: -62, aR: -62, eL: [182, 174], wL: [222, 184], eR: [184, 176], wR: [224, 186] });
+const LUNGE = mix(SIDE, { h: [198, 66], sL: [190, 128], sR: [190, 128], hL: [188, 200], hR: [188, 200], kR: [226, 242], fR: [234, 300], kL: [166, 250], fL: [122, 288], aL: 44, eL: [188, 168], wL: [192, 206], eR: [192, 168], wR: [197, 207] });
+const HANG = mix(FRONT, { h: [195, 84], sL: [168, 144], sR: [222, 144], hL: [180, 212], hR: [210, 212], eL: [150, 106], wL: [138, 64], eR: [240, 106], wR: [252, 64], kL: [176, 260], fL: [180, 292], kR: [214, 260], fR: [210, 292] });
+const SEAT = mix(FRONT, { h: [195, 96], sL: [168, 156], sR: [222, 156], hL: [180, 226], hR: [210, 226], kL: [162, 246], fL: [160, 300], kR: [228, 246], fR: [230, 300] });
+Object.assign(POSES, {
+  squat: [RACKED, mix(SAT, { eL: [172, 212], wL: [182, 174], eR: [174, 214], wR: [182, 174] })],
+  goblet: [mix(SIDE, { eL: [200, 158], wL: [226, 132], eR: [202, 160], wR: [228, 134] }), mix(SAT, { eL: [212, 212], wL: [234, 186], eR: [214, 214], wR: [236, 188] })],
+  sitstand: [mix(SIDE, { eL: [226, 140], wL: [262, 142], eR: [228, 142], wR: [266, 144] }), mix(SAT, { eL: [238, 178], wL: [276, 180], eR: [240, 180], wR: [280, 182] })],
+  deadlift: [mix(HINGE, { h: [262, 132], sL: [216, 174], sR: [216, 174], hL: [150, 206], hR: [150, 206], kL: [204, 240], kR: [208, 242], eL: [216, 216], wL: [214, 258], eR: [218, 216], wR: [217, 258] }), HOLD],
+  rdl: [HOLD, HINGE],
+  row: [HINGE, mix(HINGE, { eL: [176, 150], wL: [192, 188], eR: [178, 152], wR: [194, 190] })],
+  dbrow: [mix(HINGE, { eL: [244, 196], wL: [268, 226] }), mix(HINGE, { eL: [244, 196], wL: [268, 226], eR: [178, 152], wR: [194, 190] })],
+  bench: [mix(BENCH, { eL: [150, 254], wL: [138, 202], eR: [152, 254], wR: [140, 202] }), BENCH],
+  floorpress: [mix(FLOOR, { eL: [142, 298], wL: [130, 256], eR: [144, 298], wR: [133, 256] }), FLOOR],
+  ohp: [mix(FRONT, { eL: [140, 158], wL: [146, 112], eR: [250, 158], wR: [244, 112] }), mix(FRONT, { eL: [146, 80], wL: [148, 34], eR: [244, 80], wR: [242, 34] })],
+  lateral: [mix(FRONT, { eL: [144, 162], wL: [140, 204], eR: [246, 162], wR: [250, 204] }), mix(FRONT, { eL: [122, 126], wL: [78, 122], eR: [268, 126], wR: [312, 122] })],
+  curl: [mix(FRONT, { eL: [146, 164], wL: [142, 206], eR: [244, 164], wR: [248, 206] }), mix(FRONT, { eL: [144, 164], wL: [146, 124], eR: [246, 164], wR: [244, 124] })],
+  pushdown: [mix(SIDE, { eL: [190, 164], wL: [230, 152], eR: [192, 166], wR: [232, 154] }), mix(SIDE, { eL: [192, 164], wL: [214, 202], eR: [194, 166], wR: [217, 204] })],
+  pullup: [HANG, mix(up(HANG, 40), { eL: [136, 122], wL: [138, 64], eR: [254, 122], wR: [252, 64] })],
+  pulldown: [mix(SEAT, { eL: [146, 112], wL: [132, 68], eR: [244, 112], wR: [258, 68] }), mix(SEAT, { eL: [138, 188], wL: [132, 144], eR: [252, 188], wR: [258, 144] })],
+  cablerow: [ROWER, mix(ROWER, { h: [140, 104], sL: [134, 166], sR: [134, 166], eL: [112, 204], wL: [160, 200], eR: [114, 206], wR: [162, 202] })],
+  splitsquat: [LUNGE, mix(LUNGE, { h: [196, 104], sL: [188, 166], sR: [188, 166], hL: [184, 238], hR: [184, 238], kR: [238, 244], kL: [164, 286], eL: [186, 206], wL: [190, 244], eR: [190, 206], wR: [195, 245] })],
+  calf: [mix(SIDE, { eL: [226, 146], wL: [262, 150] }), mix(up(SIDE, 16), { fL: [192, 290], fR: [197, 290], aL: 34, aR: 34, eL: [226, 136], wL: [262, 150] })],
+  plank: [mix(PLANK, { sL: [270, 230], sR: [270, 230], h: [326, 212], eL: [268, 288], wL: [310, 298], eR: [272, 290], wR: [316, 300], hL: [186, 250], hR: [186, 250], kL: [130, 268], kR: [132, 270] }), mix(PLANK, { sL: [270, 227], sR: [270, 227], h: [326, 209], eL: [268, 288], wL: [310, 298], eR: [272, 290], wR: [316, 300], hL: [186, 248], hR: [186, 248], kL: [130, 267], kR: [132, 269] })],
+  deadbug: [[0, 0], [1, 0], [0, 0], [0, 1]].map(([a, b]) => mix(FLOOR, { kL: [212 + a * 44, 236 + a * 40], fL: [264 + a * 42, 236 + a * 46], kR: [218 + b * 44, 236 + b * 40], fR: [270 + b * 42, 236 + b * 46], aL: -70, aR: -70, eL: [122 - b * 34, 246 + b * 6], wL: [122 - b * 72, 206 + b * 28], eR: [124 - a * 34, 246 + a * 6], wR: [125 - a * 72, 206 + a * 28] })),
+  march: [lift, SIDE, other(lift), SIDE],
+  carry: [lift, pass, other(lift), other(pass)].map(p => mix(p, { eL: [194, 162], wL: [196, 202], eR: [198, 162], wR: [201, 203] })),
+});
+// Which drawing each lift uses. Lifts that aren't here show the muscle map only.
+const ANIM = { bench: 'bench', floorpress: 'floorpress', pushup: 'pushups', closepushup: 'pushups', ohp: 'ohp', dbpress: 'ohp', lateral: 'lateral', row: 'row', dbrow: 'dbrow', cablerow: 'cablerow', pullup: 'pullup', pulldown: 'pulldown', squat: 'squat', goblet: 'goblet', bwsquat: 'airsquats', sitstand: 'sitstand', deadlift: 'deadlift', kbdl: 'deadlift', rdl: 'rdl', dbrdl: 'rdl', bridge: 'bridges', splitsquat: 'splitsquat', calf: 'calf', plank: 'plank', deadbug: 'deadbug', curl: 'curl', pushdown: 'pushdown', sprint: 'buildups', punches: 'easyarms', punchrounds: 'easyarms', intervals: 'easy', carry: 'carry', march: 'march' };
+const PROPS = { bench: 'plate', squat: 'plate', deadlift: 'plate', row: 'plate', rdl: 'plate', ohp: 'bar', dbpress: 'bells', dbrow: 'bell', floorpress: 'bell', dbrdl: 'bell', kbdl: 'bell', goblet: 'bell', carry: 'bell', curl: 'bells', lateral: 'bells', pulldown: 'pull', cablerow: 'cable', pushdown: 'rope' };
+const STEEL = '#15171c', bell = (p, w = 13) => `<path d="M${(p[0] - w).toFixed(2)} ${p[1].toFixed(2)}h${w * 2}" stroke="${STEEL}" stroke-width="7"/><path d="M${(p[0] - w).toFixed(2)} ${(p[1] - 6).toFixed(2)}v12M${(p[0] + w).toFixed(2)} ${(p[1] - 6).toFixed(2)}v12" stroke="${STEEL}" stroke-width="12"/>`;
+function prop(kind, p) {
+  const y = (p.wL[1] + p.wR[1]) / 2, cy = y.toFixed(2);
+  if (kind === 'plate') return dot(p.wR, 34, '#dc3327') + dot(p.wR, 23, '#a81f15') + dot(p.wR, 9, '#d9dce2');
+  if (kind === 'bar') return `<path d="M44 ${cy}H346" stroke="${STEEL}" stroke-width="7"/><path d="M62 ${(y - 26).toFixed(2)}v52M328 ${(y - 26).toFixed(2)}v52" stroke="#dc3327" stroke-width="15"/>`;
+  if (kind === 'bells') return bell(p.wL) + bell(p.wR);
+  if (kind === 'bell') return bell(p.wR);
+  if (kind === 'pull') return `<path d="M195 -60V${cy}" stroke="${STEEL}" stroke-width="4"/><path d="M104 ${(y + 8).toFixed(2)}L122 ${cy}H268L286 ${(y + 8).toFixed(2)}" stroke="${STEEL}" stroke-width="8"/>`;
+  if (kind === 'cable') return `<path d="M${pt(p.wR)}L352 190" stroke="${STEEL}" stroke-width="4"/>`;
+  if (kind === 'rope') return `<path d="M${pt(p.wR)}L258 20" stroke="${STEEL}" stroke-width="4"/>`;
+  return '';
+}
+const post = (d, w = 14, c = '#8d939e') => `<path d="${d}" fill="none" stroke="${STEEL}" stroke-width="${w + 6}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const SCENE = {
+  bench: () => post('M92 262V312M218 262V312', 8) + post('M52 260H234', 12, '#12298a'), sitstand: () => post('M84 262V314M160 262V314M84 170V262', 7, '#8d5a2b') + post('M84 262H164', 9, '#8d5a2b'),
+  pullup: () => post('M60 314V64H330V314', 9), pulldown: () => post('M140 262H250M195 262V314', 10, '#12298a'),
+  cablerow: () => post('M90 268H200M112 268V314M184 268V314', 8, '#12298a') + post('M352 314V60', 18) + post('M264 226V290', 8), pushdown: () => post('M300 314V14H258', 12),
+  dbrow: () => post('M256 246V314M340 246V314', 8) + post('M244 244H352', 11, '#12298a'), calf: () => post('M270 318V40', 10),
+};
+const MATS = ['breathe', 'openers', 'pushups', 'anklerocks', 'hipopeners', 'bridges', 'rockbacks', 'floorpress', 'plank', 'deadbug'];
 // Little arrows that show which way to move
 const ARROWS = {
   pullapart: 'M44 84H14m12-12L14 84l12 12M346 84h30m-12-12l12 12-12 12', pullbacks: 'M44 84H14m12-12L14 84l12 12M346 84h30m-12-12l12 12-12 12',
@@ -77,17 +134,19 @@ const dot = (p, r, c, s = '') => `<circle cx="${p[0].toFixed(2)}" cy="${p[1].toF
 
 const shoe = (f, a, side) => `<g transform="translate(${pt(f)}) rotate(${(a || 0).toFixed(2)})"><path d="${side ? 'M-5 6H20' : 'M-2 6H2'}" stroke="#fff" stroke-width="19"/></g>`;
 // The lifter: flat shapes, no outlines and no face, so the movement is what you notice.
-function person(p, band) {
+function person(p, band, held) {
   const SKIN = '#8a4f32', SHIRT = '#1a3fc4', PANTS = '#12298a', farSkin = p.side ? '#703d25' : SKIN, farPants = p.side ? '#0c1d66' : PANTS;
   const neck = lerp(p.sL, p.sR, .5), hip = lerp(p.hL, p.hR, .5), dx = p.h[0] - p.sR[0], dy = p.h[1] - p.sR[1];
   const ang = p.side ? Math.atan2(dx, -dy) * 180 / Math.PI : (hip[0] - neck[0]) * -.15;
   const limb = (a, b, c, color, w) => ln(way(p[a], p[b], p[c]), color, w);
   const sleeve = (s, e) => ln(way(p[s], lerp(p[s], p[e], .42)), SHIRT, 25);
+  const back = ['bar', 'pull'].includes(held), kit = held ? prop(held, p) : '';
   return `<g fill="none" stroke-linecap="round" stroke-linejoin="round">
-${p.side ? limb('sL', 'eL', 'wL', farSkin, 19) : ''}${limb('hL', 'kL', 'fL', farPants, 29)}${shoe(p.fL, p.aL, p.side)}${limb('hR', 'kR', 'fR', PANTS, 29)}${shoe(p.fR, p.aR, p.side)}
+${back ? kit : ''}${p.side ? limb('sL', 'eL', 'wL', farSkin, 19) : ''}${limb('hL', 'kL', 'fL', farPants, 29)}${shoe(p.fL, p.aL, p.side)}${limb('hR', 'kR', 'fR', PANTS, 29)}${shoe(p.fR, p.aR, p.side)}
 ${ln(way(neck, p.h), SKIN, 20)}<path d="${way(p.sL, p.sR, p.hR, p.hL)}Z" fill="${SHIRT}" stroke="${SHIRT}" stroke-width="${p.side ? 46 : 28}"/>
 <g transform="translate(${pt(p.h)}) rotate(${ang.toFixed(2)})"><circle r="28" fill="${SKIN}"/><path d="${p.side ? 'M-28 4C-33 -35 21 -39 26 -10C8 -14 -8 -10 -12 6C-16 12 -27 14 -28 4Z' : 'M-28 -2C-30 -37 30 -37 28 -2C18 -16 -18 -16 -28 -2Z'}" fill="#15171c"/></g>
 ${p.side ? '' : limb('sL', 'eL', 'wL', SKIN, 20) + sleeve('sL', 'eL')}${limb('sR', 'eR', 'wR', SKIN, 20)}${sleeve('sR', 'eR')}
+${back ? [p.wL, p.wR].map(w => dot(w, 11, SKIN)).join('') : kit}
 ${band ? ln(`M${pt(p.wL)}Q195 ${(p.wL[1] + 14).toFixed(2)} ${pt(p.wR)}`, '#dc3327', 8) + [p.wL, p.wR].map(w => dot(w, 12, SKIN)).join('') : ''}</g>`;
 }
 // The gym behind the lifter. Kept in soft yellows so the lifter stands out.
@@ -100,19 +159,20 @@ function gym(id) {
 ${MATS.includes(id) ? '<path d="M34 314H362L380 334H16Z" fill="#1a3fc4" stroke="#15171c" stroke-width="3.5" stroke-linejoin="round"/><path d="M16 334H380V341H16Z" fill="#12298a" stroke="#15171c" stroke-width="3.5" stroke-linejoin="round"/>' : ''}
 ${id === 'legswings' ? '<path d="M262 318V40" stroke="#15171c" stroke-width="17" stroke-linecap="round"/><path d="M262 318V40" stroke="#8d939e" stroke-width="10" stroke-linecap="round"/><path d="M240 319H284" stroke="#15171c" stroke-width="10" stroke-linecap="round"/>' : ''}
 ${id === 'anklecircles' ? ['#15171c 14', '#8d5a2b 7'].map(v => { const [c, w] = v.split(' '); return `<path d="M140 196V318M140 256H84M88 256V318M140 206H134" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`; }).join('') : ''}
+${SCENE[id] ? SCENE[id]() : ''}
 ${ARROWS[id] ? `<path d="${ARROWS[id]}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
 `;
 }
 let figTimer = 0;
-function figureAt(id, t) {
+function figureAt(id, t, held = PROPS[id]) {
   const p = poseAt(POSES[id], t);
   const xs = [p.fL[0], p.fR[0], p.hL[0]].concat(MATS.includes(id) ? [p.wR[0], p.h[0]] : []), a = Math.min(...xs), b = Math.max(...xs);
-  return `<ellipse cx="${((a + b) / 2 + 6).toFixed(2)}" cy="321" rx="${((b - a) / 2 + 34).toFixed(2)}" ry="7" fill="#15171c" opacity=".2"/>${person(p, id === 'pullapart')}`;
+  return `<ellipse cx="${((a + b) / 2 + 6).toFixed(2)}" cy="321" rx="${((b - a) / 2 + 34).toFixed(2)}" ry="7" fill="#15171c" opacity=".2"/>${person(p, id === 'pullapart', held)}`;
 }
 // The drawing is built once. After that only the numbers that moved are changed, which keeps it smooth on phones.
 const MOVING = / (d|cx|cy|rx|transform)="([^"]*)"/g;
-function drawFigure(g, id, t) {
-  const html = figureAt(id, t), vals = [...html.matchAll(MOVING)];
+function drawFigure(g, id, t, held) {
+  const html = figureAt(id, t, held), vals = [...html.matchAll(MOVING)];
   if (!g.parts || g.parts.length !== vals.length) {
     g.innerHTML = html;
     g.parts = [...g.querySelectorAll('*')].flatMap(el => [...el.attributes].filter(a => ['d', 'cx', 'cy', 'rx', 'transform'].includes(a.name)).map(a => ({ el, name: a.name, v: a.value })));
@@ -120,21 +180,21 @@ function drawFigure(g, id, t) {
   }
   vals.forEach(([, name, v], i) => { const p = g.parts[i]; if (p.v !== v) { p.el.setAttribute(name, v); p.v = v; } });
 }
-function startFigure(id) {
+function startFigure(id, held) {
   cancelAnimationFrame(figTimer);
   const g = document.getElementById('person');
   if (!g || !POSES[id]) return;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return drawFigure(g, id, POSES[id].length === 2 ? .5 : 0);
-  const speed = { buildups: 1000, skips: 1500, easy: 1700, easyarms: 1800, breathe: 6000, legswings: 2400, armraises: 4400, shouldercircles: 3600, hipcircles: 3600, anklecircles: 3000 }[id] || 3600;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return drawFigure(g, id, POSES[id].length === 2 ? .5 : 0, held);
+  const speed = { buildups: 1000, skips: 1500, easy: 1700, easyarms: 1800, breathe: 6000, legswings: 2400, armraises: 4400, shouldercircles: 3600, hipcircles: 3600, anklecircles: 3000, march: 3200, carry: 2000, plank: 5000, deadbug: 6400 }[id] || 3600;
   let start = 0;
   const tick = now => {
     if (!g.isConnected) return;
     start = start || now;
-    drawFigure(g, id, (now - start) / speed % 1);
+    drawFigure(g, id, (now - start) / speed % 1, held);
     figTimer = requestAnimationFrame(tick);
   };
   figTimer = requestAnimationFrame(tick);
-  drawFigure(g, id, 0);
+  drawFigure(g, id, 0, held);
 }
 function plate(cx, cy, r, c, dk, lt) {
   const o = (R, f, s = '') => `<circle cx="${cx}" cy="${cy}" r="${(r * R).toFixed(0)}" fill="${f}" ${s}/>`;
