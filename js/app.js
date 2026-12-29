@@ -169,6 +169,7 @@ function mobilitySteps() {
   return MOBILITY.filter(id => !MOVES[id][4].split(' ').some(a => S.limits.includes(a)) && !(S.plan === 'fit' && ['rockbacks', 'openers', 'hipopeners', 'anklerocks'].includes(id)))
     .slice(0, 5).concat('breathe').map(id => ({ id, dose: MOVES[id][1] || '1 minute', why: MOVES[id][3].replace('{lift}', 'your next workout') }));
 }
+const warnBox = t => `<p class="heads"><b>${WARN.title}</b> ${t}</p>`;
 const entry = i => S.log[dateOf(i)];
 const isDone = i => !!(entry(i) && entry(i).done);
 
@@ -322,7 +323,7 @@ const screens = {
       <div class="points"><div><h2>Warm-ups that fit your lifts</h2><p>Squatting today? You get the moves that get you ready to squat, in 4 or 8 minutes.</p></div>
       <div><h2>A plan for your week</h2><p>Take a ready-made plan or tap in your own. We swap lifts around injuries and the gear you have.</p></div>
       <div><h2>Help when something’s sore</h2><p>Tap where it hurts and learn what it could be, and when to see a professional.</p></div></div></div></section>
-    <section class="goals"><div class="wide"><h2>Pick your goal</h2><div class="trio">${Object.values(PLANS).map(p => `<div><h3>${p.name}</h3><p>${p.about}</p><b>${p.count} a week</b></div>`).join('')}</div><div class="cta">${btn('go:about', 'Get started', 'main')}${btn('go:story', 'Why I made LiftReady', 'text')}</div><p class="fine left">LiftReady shares general info, not medical advice.</p></div></section>` };
+    <section class="goals"><div class="wide"><h2>Pick your goal</h2><div class="trio">${Object.values(PLANS).map(p => `<div><h3>${p.name}</h3><p>${p.about}</p><b>${p.count} a week</b></div>`).join('')}</div><div class="cta">${btn('go:about', 'Get started', 'main')}${btn('go:story', 'Why I made LiftReady', 'text')}</div><p class="fine left">${WARN.short}</p></div></section>` };
   },
 
   story: () => ({ html: `${S.setup ? top('options', 'Settings') : top('welcome', 'Back')}${head('My story')}<div class="body tale"><p class="lead">${STORY.open}</p>${STORY.text.map(t => `<p>${t}</p>`).join('')}<p class="lead">${STORY.close}</p><p class="sign">${STORY.name}</p></div>
@@ -342,14 +343,14 @@ const screens = {
     <footer>${btn('next:experience', S.setup ? 'Save' : 'Next', S.exp === null ? 'main off' : 'main')}</footer>` }),
 
   limits: () => ({ html: `${steps(3, 'experience')}${head('Anything off-limits?', `Tap what’s injured and we’ll swap out lifts that use it.${S.setup ? '' : ' We only ask once.'}`)}<div class="map"><div>${AREAS.slice(0, 4).map(a => pick(`limit:${a}`, a, S.limits.includes(a), 'red')).join('')}</div>${injuryBody()}<div>${AREAS.slice(4).map(a => pick(`limit:${a}`, a, S.limits.includes(a), 'red')).join('')}</div></div>
-    <footer>${btn('next:limits', S.setup ? 'Save' : S.limits.length ? 'Next' : 'Nope, I’m good')}<p class="fine">LiftReady shares general info, not medical advice.</p></footer>` }),
+    <footer>${btn('next:limits', S.setup ? 'Save' : S.limits.length ? 'Next' : 'Nope, I’m good')}<p class="fine">${WARN.short}</p></footer>` }),
 
   plan: () => {
     const best = bestPlan(), own = btn('go:routine', S.setup && S.mine.some(d => d.length) ? 'My routine' : S.exp === 2 ? 'Add my routine' : 'I have my own routine', S.exp === 2 ? 'main' : S.exp === 1 ? 'outline' : 'text');
     const build = btn('build', 'Build my week', S.exp === 2 ? 'outline' : 'main'), sel = isMine() ? best : S.plan;
     return { html: `${steps(4, 'limits')}${head('Pick your plan', S.exp === 2 ? 'Add your own routine, or use one of these.' : 'We’ll build your week from it.')}<div class="body list tight">
       ${Object.entries(PLANS).map(([k, p]) => pick(`plan:${k}`, `<span class="row"><strong>${p.name}</strong><b>${p.count}</b></span>${p.about}${k === best && S.goal ? '<em>Fits your goal</em>' : k === best && S.exp === 0 ? '<em>Good first plan</em>' : ''}`, sel === k, 'card')).join('')}
-      <b class="label">What can you use?</b><div class="three">${[2, 1, 0].map(g => pick(`gear:${g}`, GEAR[g], S.gear === g)).join('')}</div></div>
+      <b class="label">What can you use?</b><div class="three">${[2, 1, 0].map(g => pick(`gear:${g}`, GEAR[g], S.gear === g)).join('')}</div>${warnBox(WARN.plan)}</div>
       <footer class="${S.exp === 1 ? 'two' : ''}">${S.exp === 2 ? own + build : build + own}</footer>` };
   },
 
@@ -441,7 +442,7 @@ const screens = {
     return { ...openFig(), cls: fit ? 'fit' : '', html: `<div class="bar ${fit ? 'yel' : ''}"><button type="button" class="link" data-a="go:home">${BACK}Home</button><span>${planName(S.plan)}</span>${h1(dayInfo(n).name)}<b>${lifts.filter(l => ck.includes(l.id)).length} of ${lifts.length} done</b></div>
       <div class="body lifts">${lighter() ? '<p class="lightnote">Lighter week. Fewer sets, easy weight.</p>' : ''}
       ${lifts.map(l => { const on = ck.includes(l.id), x = LIFTS[l.id], open = ui.open === l.id, gh = l.group && l.group !== g ? `<h2>${g = l.group}</h2>` : ''; return `${gh}<div class="lift"><button type="button" class="check" data-a="check:${l.id}" aria-pressed="${on}" aria-label="${x[0]} done">${CHECK}</button><div><button type="button" class="name" data-a="how:${l.id}" aria-expanded="${open}"><strong>${x[0]}</strong><b>${dose(l)}</b></button><p>${tip(l)}</p>${l.note ? `<p class="swap">${l.note}</p>` : ''}${open ? liftInfo(l.id, swapBtns(n, l)) : ''}</div></div>`; }).join('')}
-      <p class="fine left">Tap a lift’s name to see how to do it, what it works, or to swap it.${isMine() ? ' Sets and reps are suggestions, so use your own if you have them.' : ''}</p>
+      <p class="fine left">Tap a lift’s name to see how to do it, what it works, or to swap it. ${WARN.lifts}${isMine() ? ' Sets and reps are suggestions, so use your own if you have them.' : ''}</p>
       ${S.plan === 'sc' ? `<button type="button" class="switch" role="switch" aria-checked="${S.season}" data-a="season"><span><strong>In season</strong>Two short lifting days a week</span><i></i></button>` : ''}${whyBox()}</div>
       <footer>${btn('finish', fit ? 'Finish' : 'Finish workout')}</footer>` };
   },
@@ -454,7 +455,7 @@ const screens = {
 
   day: () => {
     const i = ui.day, t = todayIdx(), n = week()[i]; if (n === null || n === undefined) return screens.week();
-    return { ...openFig(), html: `${top('week', 'My week')}${head(dayInfo(n).name, LONG[i])}<div class="body lifts">${liftsFor(n, i).map(l => `<div class="lift"><div><button type="button" class="name" data-a="how:${l.id}" aria-expanded="${ui.open === l.id}"><strong>${LIFTS[l.id][0]}</strong><b>${dose(l)}</b></button>${l.note ? `<p class="swap">${l.note}</p>` : ''}${ui.open === l.id ? liftInfo(l.id, swapBtns(n, l)) : ''}</div></div>`).join('')}<p class="fine left">Tap a lift’s name to see how to do it, what it works, or to swap it.</p></div>
+    return { ...openFig(), html: `${top('week', 'My week')}${head(dayInfo(n).name, LONG[i])}<div class="body lifts">${liftsFor(n, i).map(l => `<div class="lift"><div><button type="button" class="name" data-a="how:${l.id}" aria-expanded="${ui.open === l.id}"><strong>${LIFTS[l.id][0]}</strong><b>${dose(l)}</b></button>${l.note ? `<p class="swap">${l.note}</p>` : ''}${ui.open === l.id ? liftInfo(l.id, swapBtns(n, l)) : ''}</div></div>`).join('')}<p class="fine left">Tap a lift’s name to see how to do it, what it works, or to swap it. ${WARN.lifts}</p></div>
       <footer>${i === t ? btn('go:home', 'Go to today') : !isDone(i) && !isDone(t) ? btn(`swapday:${i}`, 'Do this today') : ''}</footer>` };
   },
 
@@ -480,7 +481,7 @@ const screens = {
     const area = SPOTS[a], off = area && S.limits.includes(area), sec = (h, p) => `<section><h2>${h}</h2><p>${p}</p></section>`;
     const n = week()[todayIdx()], hits = n === null || isDone(todayIdx()) ? [] : liftsFor(n).filter(l => m ? WORKS[l.id][0].includes(m) : LIFTS[l.id][3].split(' ').includes(area)).map((l, i) => i ? sentence(LIFTS[l.id][0]) : LIFTS[l.id][0]);
     const moves = calm && (b !== 'Pinching') ? x.moves.filter(k => !MOVES[k][4].split(' ').some(z => S.limits.includes(z)) && !(S.plan === 'fit' && ['openers', 'anklerocks'].includes(k))) : [], shown = moves.includes(ui.move) ? ui.move : moves[0];
-    return { ...(shown ? { fig: shown } : {}), html: `<div class="bar ${stop ? 'red' : ''}"><button type="button" class="link" data-a="go:sore">${BACK}Back</button><b>${a}, ${sentence(b)}, ${sentence(c)}</b>${h1(t)}</div><div class="body groups">${m ? `<div class="works">${body('front', { tone: k => k === m ? 3 : 0, cls: 'sorefig' })}${body('back', { tone: k => k === m ? 3 : 0, cls: 'sorefig' })}<p><b>${a}</b>${MUSCLE[m][1]}</p></div>` : ''}
+    return { ...(shown ? { fig: shown } : {}), html: `<div class="bar ${stop ? 'red' : ''}"><button type="button" class="link" data-a="go:sore">${BACK}Back</button><b>${a}, ${sentence(b)}, ${sentence(c)}</b>${h1(t)}</div><div class="body groups">${warnBox(WARN.sore)}${m ? `<div class="works">${body('front', { tone: k => k === m ? 3 : 0, cls: 'sorefig' })}${body('back', { tone: k => k === m ? 3 : 0, cls: 'sorefig' })}<p><b>${a}</b>${MUSCLE[m][1]}</p></div>` : ''}
       ${sec('What it could be', `${here} ${why}`)}${sec('What to do today', `${todo}${stop || all && !calm ? '' : ' ' + x.fix}`)}
       ${hits.length ? `<section class="note"><h2>In your workout today</h2><p>${hits.join(', ').replace(/, ([^,]*)$/, ' and $1')} ${hits.length > 1 ? 'work' : 'works'} this area${hits.length > 1 ? ' the most' : ''}. ${stop || !calm ? `Skip ${hits.length > 1 ? 'them' : 'it'}.` : `Go lighter on ${hits.length > 1 ? 'them' : 'it'}, or swap ${hits.length > 1 ? 'them' : 'it'} out below.`}</p></section>` : ''}
       ${shown ? `<section><h2>Easy moves to try</h2><p>They should feel good. Stop if they hurt.</p><div class="two">${moves.map(k => pick(`trymove:${k}`, MOVES[k][0], k === shown)).join('')}</div><svg class="clip" viewBox="0 0 390 350" role="img" aria-label="${MOVES[shown][0]}, moving">${gym(shown)}<g id="person"></g></svg><p><b>${MOVES[shown][1] ? MOVES[shown][1] + '. ' : ''}</b>${MOVES[shown][2]}</p></section>` : ''}
@@ -527,7 +528,7 @@ const screens = {
       ${row('go:story', 'My story', 'Why I made LiftReady')}
       ${row('replay', 'See the first screens again', 'Go through the questions from the start. Nothing is erased.')}
       ${ui.sure ? `<div class="stopbox"><p>This erases your plan, answers and check marks on this phone.</p><div class="two">${btn('wipe', 'Erase it', 'danger')}${btn('keep', 'Keep it', 'outline')}</div></div>` : btn('askwipe', 'Erase everything', 'text')}
-      <p class="fine">Everything is saved in this browser only. LiftReady shares general info, not medical advice.</p></div>` };
+      <p class="fine">Everything is saved in this browser only. ${WARN.short}</p></div>` };
   },
 };
 

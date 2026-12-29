@@ -189,3 +189,4 @@ details summary{min-height:44px;display:flex;align-items:center;justify-content:
 .info .two>:only-child{grid-column:1/-1}
 .red.bar{background:var(--red)}.note{background:var(--soft);border-radius:16px;padding:1rem 1.15rem}.explained .clip{margin:.8rem 0}.explained .two{margin-top:.7rem}.fine a{color:var(--link);font-weight:600}
 .tale{gap:1.15rem;font-size:1.125rem;line-height:1.5}.tale .lead{font:700 1.9rem/1.12 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--link)}.tale .sign{font-weight:700;font-size:1.25rem}
+.heads{border:2px solid var(--yellow,#ffcb2e);border-radius:14px;padding:.8rem 1rem;font-size:1rem;line-height:1.4}.heads b{display:block}

@@ -229,6 +229,14 @@ function addLift(id, name, gear, main, helps, kind) {
 
 // Plans. days: name, short line, optional header color, warm-up moves, lifts [id, sets, reps, group].
 // week: which day falls on Mon..Sun (null = rest).
+// The "not checked by a professional" warning. Change or remove it here once someone qualified has reviewed the site.
+const WARN = {
+  title: 'Not checked by a professional yet.',
+  sore: 'This is based on public health information we found. It can’t tell you what’s wrong, so if you’re worried, see a doctor or physical therapist.',
+  plan: 'These plans and lift swaps are based on public fitness information we found. Start light, and stop if something hurts.',
+  lifts: 'Lifts and swaps haven’t been checked by a professional yet.',
+  short: 'LiftReady is based on public information and hasn’t been checked by a professional yet. It’s not medical advice.',
+};
 // The "My story" page. The first line is shown larger. Written with and approved by the person who made LiftReady.
 const STORY = {
   open: 'Before I ever picked up a weight, I broke my tibia.',
